@@ -71,3 +71,41 @@ function atualizarRelogios() {
 // Atualiza a cada segundo
 setInterval(atualizarRelogios, 1000);
 atualizarRelogios(); // Chama na inicialização
+    
+function iniciarExperiencia() {
+    const video = document.getElementById("meuVideo");
+    const btn = document.getElementById("btn-play");
+
+    // Tira o mudo, dá play e esconde o botão
+    video.muted = false;
+    video.play();
+    btn.style.display = "none";
+}
+
+window.addEventListener('scroll', function() {
+    const indicators = document.querySelectorAll('.scroll-indicator');
+    indicators.forEach(ind => {
+        // Se o usuário rolou mais de 100px, o indicador desaparece
+        if (window.scrollY > 100) {
+            ind.style.opacity = '0';
+        } else {
+            ind.style.opacity = '0.7';
+        }
+    });
+});
+
+window.addEventListener('scroll', function() {
+    const indicador = document.getElementById('indicador-scroll');
+    
+    // Se o usuário rolou mais que 50px, a seta desaparece
+    if (window.scrollY > 50) {
+        if (indicador) {
+            indicador.style.opacity = '0';
+            indicador.style.transition = 'opacity 0.5s';
+        }
+    } else {
+        if (indicador) {
+            indicador.style.opacity = '0.7';
+        }
+    }
+});

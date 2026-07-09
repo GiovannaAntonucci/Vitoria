@@ -1,22 +1,58 @@
 :root {
     --bg-color: #f0f7f9;
     --primary-blue: #6ab5d5;
-    --text-color: #333;
-    --card-bg: rgba(255, 255, 255, 0.8);
 }
 
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Garante que o azul padrão seja respeitado */
 body {
     font-family: 'Montserrat', sans-serif;
     background: linear-gradient(135deg, #6ab5d5, #ffffff);
-    color: #444; /* Cor de texto mais suave que o preto puro */
+    color: #444;
 }
+
+.page {
+    min-height: 100vh;
+    width: 100vw;
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Esta classe deve ser usada NA DIV DA PÁGINA DO TEXTO LONGO */
+.pagina-texto-longo {
+    height: auto !important;
+    min-height: 100vh;
+    scroll-snap-align: none !important;
+    padding: 80px 20px;
+    display: block; /* Garante que o texto flua normalmente */
+}
+
+.texto-container {
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #444;
+}
+
 h2, h3 {
     color: #2c5e75;
 }
 
-.page {
-    background: transparent;
-}
 .btn-estilizado, #btn-revelar {
     background: #6ab5d5;
     color: white;
@@ -29,16 +65,10 @@ h2, h3 {
     background-color: #6ab5d5;
 }
 
-.footer-section {
-    background: rgba(255, 255, 255, 0.9);
-    color: #2c5e75;
-}
 #contador {
     color: #6ab5d5;
     text-shadow: none;
 }
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
 
 .container {
     height: 100vh;
@@ -46,24 +76,6 @@ h2, h3 {
     scroll-snap-type: y mandatory; /* Isso cria o efeito de travamento */
 }
 
-.page {
-    min-height: 100vh; /* A página terá pelo menos o tamanho da tela, mas crescerá se precisar */
-    width: 100vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* Centraliza verticalmente se o texto for curto */
-    align-items: center;
-    padding: 40px 20px; /* Adicione um padding para o texto não encostar nas bordas */
-    position: relative;
-}
-
-.hint {
-    position: absolute;
-    bottom: 30px;
-    font-size: 2rem;
-    animation: bounce 2s infinite;
-    color:#2c5e75;
-}
 video {
     width: 100%;
     height: 100%;
@@ -159,15 +171,7 @@ video {
     width: 100%;
     margin-top: 20px;
 }
-.footer-section {
-    background: rgba(255, 255, 255, 0.7);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: #2c5e75; 
-    padding: 40px;
-}
+
 .clocks-container {
     display: flex;
     gap: 40px;
@@ -232,4 +236,263 @@ video {
 
 .mood-item:hover .legenda {
     bottom: 0; /* Sobe a legenda ao passar o mouse */
+}
+
+#btn-play {
+    position: absolute;
+    z-index: 10;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    color: white;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+#btn-play:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.footer-section {
+    /* Degrade do preto profundo para um azul noturno bem escuro */
+    background: radial-gradient(circle at top right, #1a2a3a, #050505);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px;
+    position: relative;
+    overflow: hidden; /* Garante que as estrelas não criem barras de rolagem */
+}
+
+/* Criando estrelas com CSS puro (usando sombra) */
+.footer-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    background: white;
+    /* Criando 50 estrelas espalhadas */
+    box-shadow: 
+        10vw 20vh white, 50vw 50vh white, 80vw 10vh white, 
+        20vw 80vh white, 90vw 70vh white, 30vw 10vh white,
+        60vw 30vh white, 15vw 40vh white, 75vw 85vh white,
+        40vw 90vh white, 5vw 5vh white, 95vw 95vh white;
+    opacity: 0.5;
+    border-radius: 50%;
+}
+
+.star-title {
+    color: #ffffff;
+    font-size: 3rem;
+}
+
+.star-link {
+    border: 1px solid #6ab5d5;
+    color: white; /* Texto branco fica melhor no escuro */
+    background: rgba(106, 181, 213, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.star-link:hover {
+    background: #6ab5d5;
+    border-color: white;
+}
+
+
+.clock-box {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    text-align: left;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.star-content {
+    text-align: center;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.star-title {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 30px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.links-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.star-link {
+    padding: 15px 30px;
+    border: 1px solid #6ab5d5;
+    color: #6ab5d5;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.star-link:hover {
+    background: #6ab5d5;
+    color: white;
+}
+
+#contador {
+    font-size: 2rem;
+    color: #ffffff;
+    margin-top: 10px;
+}
+
+.countdown-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.countdown-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #a0c4d0; /* Um tom de azul mais suave */
+    margin-bottom: 10px;
+}
+
+.countdown-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Espaço entre os blocos de tempo */
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 2.5rem;
+    color: #ffffff;
+}
+
+.countdown-display span {
+    display: flex;
+    align-items: baseline;
+}
+
+.countdown-display small {
+    font-size: 1rem;
+    margin-left: 4px;
+    opacity: 0.6; /* Deixa o "d", "h", "m" mais fininho que o número */
+}
+.world-clocks {
+    display: flex;
+    gap: 40px; /* Espaçamento horizontal */
+    justify-content: center;
+    padding: 20px;
+}
+
+.clock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.city-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #6ab5d5; /* Azul claro para o nome da cidade */
+    opacity: 0.8;
+}
+
+.time-display {
+    font-family: 'Courier New', monospace; /* Fonte estilo relógio digital */
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-weight: 300;
+}
+
+#btn-play {
+    position: absolute;
+    z-index: 10;
+    padding: 15px 30px;
+    background: transparent; /* Fundo transparente */
+    border: 2px solid #6ab5d5; /* Borda azul */
+    color: #6ab5d5; /* Texto e ícone azul */
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.4s;
+    display: flex;
+    align-items: center;
+}
+
+#btn-play:hover {
+    background: #6ab5d5; /* Fundo azul ao passar o mouse */
+    color: white; /* Texto branco ao passar o mouse */
+    transform: scale(1.1);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #2c5e75;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.7;
+    pointer-events: none; /* Não atrapalha o clique no vídeo ou botões */
+    transition: opacity 0.5s;
+}
+
+.line-scroll {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, #2c5e75, transparent);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { height: 20px; opacity: 0.5; }
+    50% { height: 40px; opacity: 1; }
+    100% { height: 20px; opacity: 0.5; }
+}
+
+.pagina-texto-longo {
+    height: auto; /* Deixa crescer conforme o texto */
+    min-height: 100vh;
+    scroll-snap-align: none; /* Desativa a trava aqui */
+    padding: 100px 20px;
+}
+/* Página de texto: deixa ela crescer livremente */
+.page-texto {
+    min-height: 100vh; /* Pelo menos o tamanho da tela */
+    height: auto;      /* Cresce conforme a necessidade */
+    padding: 80px 20px; /* Respiro em cima e embaixo */
+    scroll-snap-align: none; /* ESSENCIAL: Permite rolar o texto normalmente */
+}
+
+/* O corpo do site */
+body {
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+}
+.texto-container {
+    max-width: 600px; /* Largura ideal para leitura */
+    margin: 0 auto;   /* Centraliza horizontalmente */
+    line-height: 1.6; /* Espaçamento entre linhas para melhorar a legibilidade */
 }

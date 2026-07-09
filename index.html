@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Para você</title>
+</head>
+<body>
+    <div class="container">
+        <!-- Tela 1: Vídeo -->
+        <section class="page" id="intro">
+            <video autoplay muted loop playsinline>
+                <source src="imagens/video.mp4" type="video/mp4">
+            </video>
+            <div class="hint">▲</div>
+        </section>
+
+
+    <!-- Modal idêntico ao que te passei antes -->
+    <div id="modal" class="modal-overlay" onclick="fecharModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h3 id="modal-titulo"></h3>
+            <p id="modal-texto"></p>
+        </div>
+    </div>
+</section>
+
+<!-- Seção: Para Você -->
+<section class="page fade-in" id="final">
+    <h2 class="section-title">Para Você</h2>
+    
+    <div class="carta-container">
+        <button id="btn-revelar" class="btn-estilizado">Um pouquinho do meu amor por você!</button>
+        
+        <div id="conteudo-carta" style="display: none;" class="fade-in">
+            <p class="texto-carta">
+                "
+                Meu bem, não sei nem por onde começar… Finalmente, seus 20 anos! Você não imagina como eu queria estar do seu lado, te dar um abraço, um beijo e um presentão. Como eu queria passar esse dia inteirinho ao seu lado, fazendo dele o mais especial possível. Mas, como não estou, não podia deixar essa data passar em branco e resolvi fazer isso para você!!<br><br>
+                
+                Vitória, eu nunca imaginei um dia amar alguém como eu te amo. Parece coisa de filme esse nosso amor. Até hoje fico nervosa, até hoje meus olhos brilham quando te veem, até hoje sinto a mesma paixão do nosso primeiro encontro. O que eu sinto por você não é um sentimento que dá para descrever com uma só palavra. É como um abraço forte quando você precisa, um ombro para chorar, um chamego nos dias difíceis, um carinho na hora de dormir, chegar em casa te ver e tudo ficar bem. E não tem como descrever de outra forma!<br><br>
+                
+                Quando eu te conheci, sabia que tinha algo em nós do qual eu nunca podia desistir. É uma paixão, um amor, um carinho tão especial… Um sentimento de estar em casa quando estou com você! Eu amo que você fica do meu lado e me acolhe quando estou com medo, me acalma quando estou ansiosa ou com raiva, me ensina quando estou errada (e sei que não é uma missão fácil), ri comigo quando estou feliz, me faz sentir bonita quando estou para baixo e sempre, SEMPRE, me lembra o quanto você me ama.<br><br>
+                
+                Nós temos muitos problemas e defeitos, mas também temos um jeitinho especial de fazer a vida ficar mais leve uma para a outra. Como quando você fica me irritando com seu aparelho, apertando minhas bochechas e me beliscando, quando a gente começa a fazer cócegas uma na outra, ou quando a gente só fica juntinha, fazendo carinho uma na outra. Isso para mim é a definição de pequenas alegrias que tornam minha vida melhor!<br><br>
+                
+                Você é simplesmente a mulher mais incrível desse mundo. Sou imensamente grata por tudo que já passamos e por tudo que ainda vamos passar. Você já me ensinou tanto e todos os dias faz eu ser alguém melhor. Só tenho a agradecer por poder fazer parte da sua vida. Uma das coisas mais felizes dos meus dias é te ver feliz. Então, assim farei, e seremos felizes para sempre!<br><br>
+                
+                Não tem um dia sequer em que eu não pense como seria se você estivesse aqui, em que eu não fale para minha mãe que estou morrendo de saudade de você, em que eu não fique pensando em você até dormir. E não tem um dia sequer em que eu não imagine o dia em que você volta para mim!<br><br>
+                
+                Estou morrendo de saudades, meu amor. Eu te amo tanto! Você é a estrela mais brilhante nesse meu universo. Feliz aniversário meu amor e que você tenha um dia tão incrível como merece!"
+            </p>
+            <!-- Opcional: Se tiver um arquivo de áudio -->
+            <audio controls class="audio-player">
+                <source src="seu-audio.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+</section>
+
+        <!-- Tela 3: Final -->
+        <footer class="page footer-section">
+            <div class="footer-content fade-in">
+                <h3>Contando os dias para te ver:</h3>
+                <div id="contador">00d 00h 00m 00s</div>
+                
+                <button id="btn-secreto" onclick="revelarSegredo()">📍</button>
+                <p id="segredo" style="display:none; margin-top: 10px;">"Mal posso esperar para te abraçar."</p>
+            </div>
+            <footer class="page footer-section">
+                <div class="clocks-container">
+                    <div class="clock">
+                        <span>Meu tempo - Brasil</span>
+                        <span id="relogio-br" class="time"></span>
+                    </div>
+                    <div class="clock">
+                        <span>Seu Tempo - Perth</span>
+                        <span id="relogio-perth" class="time"></span>
+                    </div>
+                </div>
+                
+                <p>Não importa a distância, meu relógio sempre marca o seu tempo.</p>
+                
+                <div id="contador"></div>
+                <button id="btn-secreto" onclick="revelarSegredo()">📍</button>
+            </footer>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

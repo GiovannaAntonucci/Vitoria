@@ -1,0 +1,235 @@
+:root {
+    --bg-color: #f0f7f9;
+    --primary-blue: #6ab5d5;
+    --text-color: #333;
+    --card-bg: rgba(255, 255, 255, 0.8);
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #6ab5d5, #ffffff);
+    color: #444; /* Cor de texto mais suave que o preto puro */
+}
+h2, h3 {
+    color: #2c5e75;
+}
+
+.page {
+    background: transparent;
+}
+.btn-estilizado, #btn-revelar {
+    background: #6ab5d5;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+}
+.timeline-container, .line {
+    border-left-color: #6ab5d5;
+    background-color: #6ab5d5;
+}
+
+.footer-section {
+    background: rgba(255, 255, 255, 0.9);
+    color: #2c5e75;
+}
+#contador {
+    color: #6ab5d5;
+    text-shadow: none;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory; /* Isso cria o efeito de travamento */
+}
+
+.page {
+    min-height: 100vh; /* A página terá pelo menos o tamanho da tela, mas crescerá se precisar */
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza verticalmente se o texto for curto */
+    align-items: center;
+    padding: 40px 20px; /* Adicione um padding para o texto não encostar nas bordas */
+    position: relative;
+}
+
+.hint {
+    position: absolute;
+    bottom: 30px;
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+    color:#2c5e75;
+}
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-20px);}
+}
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap');
+
+.fade-in.show {
+    opacity: 1;
+}
+.fade-in {
+    opacity: 0;
+    transition: opacity 1.5s ease-in;
+}
+.fade-in.show {
+    opacity: 1;
+}
+#btn-revelar { 
+    background: #6ab5d5;
+    color: white;
+}
+.section-title {
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+.timeline-item {
+    margin-bottom: 30px;
+    position: relative;
+}
+.timeline-date {
+    font-size: 0.9rem;
+    color: #6ab5d5;
+}
+.timeline-content {
+    margin-top: 5px;
+    font-size: 1.1rem;
+}
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    justify-content: center;
+    align-items: center;
+}
+.modal-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 80%;
+    color: #333;
+}
+
+.carta-container {
+    text-align: center;
+    max-width: 600px;
+    padding: 20px;
+}
+.btn-estilizado {
+    padding: 15px 40px;
+    background: transparent;
+    border: 1px solid #6ab5d5;
+    color: #2c5e75;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.btn-estilizado:hover {
+    background: #6ab5d5;
+    color: #ffffff;
+}
+.texto-carta {
+    font-family: 'Georgia', serif; 
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+.audio-player {
+    width: 100%;
+    margin-top: 20px;
+}
+.footer-section {
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #2c5e75; 
+    padding: 40px;
+}
+.clocks-container {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+.clock {
+    text-align: center;
+    font-size: 0.9rem;
+}
+.time {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c5e75; 
+}
+#contador {
+    font-size: 2.5rem;
+    color: #6ab5d5;
+    text-shadow: none; 
+}
+
+.mood-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 80%;
+    margin-top: 50px;
+}
+
+.mood-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    aspect-ratio: 1 / 1; /* Mantém as fotos quadradas e iguais */
+    cursor: pointer;
+}
+
+.mood-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Efeito de revelar a legenda */
+.legenda {
+    position: absolute;
+    bottom: -50px; /* Escondida inicialmente */
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    color: #2c5e75;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    transition: bottom 0.3s ease;
+}
+
+.mood-item:hover img {
+    transform: scale(1.1);
+}
+
+.mood-item:hover .legenda {
+    bottom: 0; /* Sobe a legenda ao passar o mouse */
+}

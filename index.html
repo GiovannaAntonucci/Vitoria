@@ -10,14 +10,16 @@
     <div class="container">
         <!-- Tela 1: Vídeo -->
         <section class="page" id="intro">
-            <video autoplay muted loop playsinline>
-                <source src="imagens/video.mp4" type="video/mp4">
-            </video>
-            <div class="hint">▲</div>
+            <div class="scroll-indicator">
+            <span>▲</span>
+            <div class="line-scroll"></div>
+        </div>
+                <video id="meuVideo" loop muted playsinline>
+                    <source src="imagens/video.mp4" type="video/mp4">
+                </video>
+                    <span id="btn-play" onclick="iniciarExperiencia()">▶</span>
         </section>
-
-
-    <!-- Modal -->
+    <!-- Modal idêntico ao que te passei antes -->
     <div id="modal" class="modal-overlay" onclick="fecharModal()">
         <div class="modal-box" onclick="event.stopPropagation()">
             <h3 id="modal-titulo"></h3>
@@ -26,19 +28,16 @@
     </div>
 </section>
 
-<!-- Seção Para Você -->
+<!-- Seção: Para Você -->
 <section class="page fade-in" id="final">
     <h2 class="section-title">Para Você</h2>
     
     <div class="carta-container">
-        <button id="btn-revelar" class="btn-estilizado">Um pouco do meu amor por você!</button>
+        <button id="btn-revelar" class="btn-estilizado">...</button>
         
         <div id="conteudo-carta" style="display: none;" class="fade-in">
             <p class="texto-carta">
-                "
-                Meu bem, não sei nem por onde começar… Finalmente, seus 20 anos! Você não imagina como eu queria estar do seu lado, te dar um abraço, um beijo e um presentão. Como eu queria passar esse dia inteirinho ao seu lado, fazendo dele o mais especial possível. Mas, como não estou, não podia deixar essa data passar em branco e resolvi fazer isso para você!!<br><br>
-                
-                Vitória, eu nunca imaginei um dia amar alguém como eu te amo. Parece coisa de filme esse nosso amor. Até hoje fico nervosa, até hoje meus olhos brilham quando te veem, até hoje sinto a mesma paixão do nosso primeiro encontro. O que eu sinto por você não é um sentimento que dá para descrever com uma só palavra. É como um abraço forte quando você precisa, um ombro para chorar, um chamego nos dias difíceis, um carinho na hora de dormir, chegar em casa te ver e tudo ficar bem. E não tem como descrever de outra forma!<br><br>
+                " Vitória, eu nunca imaginei um dia amar alguém como eu te amo. Parece coisa de filme esse nosso amor. Até hoje fico nervosa, até hoje meus olhos brilham quando te veem, até hoje sinto a mesma paixão do nosso primeiro encontro. O que eu sinto por você não é um sentimento que dá para descrever com uma só palavra. É como um abraço forte quando você precisa, um ombro para chorar, um chamego nos dias difíceis, um carinho na hora de dormir, chegar em casa te ver e tudo ficar bem. E não tem como descrever de outra forma!<br><br>
                 
                 Quando eu te conheci, sabia que tinha algo em nós do qual eu nunca podia desistir. É uma paixão, um amor, um carinho tão especial… Um sentimento de estar em casa quando estou com você! Eu amo que você fica do meu lado e me acolhe quando estou com medo, me acalma quando estou ansiosa ou com raiva, me ensina quando estou errada (e sei que não é uma missão fácil), ri comigo quando estou feliz, me faz sentir bonita quando estou para baixo e sempre, SEMPRE, me lembra o quanto você me ama.<br><br>
                 
@@ -50,42 +49,45 @@
                 
                 Estou morrendo de saudades, meu amor. Eu te amo tanto! Você é a estrela mais brilhante nesse meu universo. Feliz aniversário meu amor e que você tenha um dia tão incrível como merece!"
             </p>
-            <!-- Opcional: Se tiver um arquivo de áudio -->
-            <audio controls class="audio-player">
-                <source src="seu-audio.mp3" type="audio/mpeg">
-            </audio>
         </div>
     </div>
 </section>
-
-        <!-- Tela Final -->
-        <footer class="page footer-section">
-            <div class="footer-content fade-in">
-                <h3>Contando os dias para te ver:</h3>
-                <div id="contador">00d 00h 00m 00s</div>
-                
-                <button id="btn-secreto" onclick="revelarSegredo()">📍</button>
-                <p id="segredo" style="display:none; margin-top: 10px;">"Mal posso esperar para te abraçar."</p>
-            </div>
-            <footer class="page footer-section">
-                <div class="clocks-container">
-                    <div class="clock">
-                        <span>Meu tempo - Brasil</span>
-                        <span id="relogio-br" class="time"></span>
-                    </div>
-                    <div class="clock">
-                        <span>Seu Tempo - Perth</span>
-                        <span id="relogio-perth" class="time"></span>
-                    </div>
-                </div>
-                
-                <p>Não importa a distância, meu relógio sempre marca o seu tempo.</p>
-                
-                <div id="contador"></div>
-                <button id="btn-secreto" onclick="revelarSegredo()">📍</button>
-            </footer>
-        </footer>
+  <!-- Tela 3: Final -->
+<footer class="page footer-section">
+    
+    <!-- 1. Relógios no canto inferior -->
+    <div class="world-clocks">
+        <div class="clock-item">
+            <span class="city-name">Brasil</span>
+            <span id="relogio-br" class="time-display">00:00:00</span>
+        </div>
+        <div class="clock-item">
+            <span class="city-name">Perth</span>
+            <span id="relogio-perth" class="time-display">00:00:00</span>
+        </div>
     </div>
-    <script src="script.js"></script>
+       
+    <!-- 2. Conteúdo central (Estrela) -->
+    <div class="star-content">
+        <h2 class="star-title">Para Vitória</h2>
+        <div class="links-container">
+            <a href="https://osr.org/oms/pt-br/ZYN880640" class="star-link">⭐ Minha Estrela</a>
+            <a href="https://apps.apple.com/br/app/osr-star-finder/id946123330" class="star-link">🌌 Para Você</a>
+        </div>
+    </div>
+       
+    <!-- 3. Contador -->
+    <div class="countdown-container">
+        <p class="countdown-label">Contando os dias para te ver:</p>
+        <div id="contador" class="countdown-display">
+            <span>156<small>d</small></span>
+            <span>09<small>h</small></span>
+            <span>33<small>m</small></span>
+            <span>26<small>s</small></span>
+        </div>
+    </div>
+
+</footer> <!-- Fechamos o footer apenas aqui no final -->
+<script src="script.js"></script>
 </body>
 </html>

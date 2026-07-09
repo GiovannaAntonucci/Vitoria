@@ -10,13 +10,14 @@
     <div class="container">
         <!-- Tela 1: Vídeo -->
         <section class="page" id="intro">
-            <div class="scroll-indicator">
-            <span>▲</span>
-                </div>
-                <video id="meuVideo" loop muted playsinline preload="auto">
+            <video id="meuVideo" loop muted playsinline preload="auto">
                     <source src="imagens/video.mp4" type="video/mp4">
                 </video>
-                    <span id="btn-play" onclick="iniciarExperiencia()">▶</span>
+                <button id="btn-play" onclick="iniciarExperiencia()">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="white">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
         </section>
     <!-- Modal idêntico ao que te passei antes -->
     <div id="modal" class="modal-overlay" onclick="fecharModal()">

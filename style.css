@@ -5,7 +5,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html, body {
+html {
     margin: 0;
     padding: 0;
     scroll-behavior: smooth;
@@ -16,11 +16,15 @@ html, body {
 
 /* Garante que o azul padrão seja respeitado */
 body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
     font-family: 'Montserrat', sans-serif;
     background: linear-gradient(135deg, #6ab5d5, #ffffff);
     color: #444;
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
 }
-
 .page {
     min-height: 100vh;
     width: 100vw;
@@ -31,6 +35,48 @@ body {
     justify-content: center;
     align-items: center;
     overflow: hidden;
+}
+
+/* --- Botão Play Centralizado e Grande --- */
+#btn-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    
+    /* Forma e tamanho */
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    
+    /* Design */
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+#btn-play:hover {
+    background: white;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Símbolo centralizado dentro do botão */
+#btn-play svg {
+    width: 50px;
+    height: 50px;
+    fill: white;
+    margin-left: 5px; /* Ajuste para o triângulo parecer alinhado */
+    transition: fill 0.3s;
+}
+
+#btn-play:hover svg {
+    fill: #6ab5d5;
 }
 
 /* Esta classe deve ser usada NA DIV DA PÁGINA DO TEXTO LONGO */
@@ -75,10 +121,11 @@ h2, h3 {
     overflow-y: scroll;
     scroll-snap-type: y mandatory; /* Isso cria o efeito de travamento */
 }
+
 video {
     width: 100%;
     height: 100%;
-    /* Mude de 'cover' para 'contain' se você não quiser corte nenhum */
+        /* Mude de 'cover' para 'contain' se você não quiser corte nenhum */
     /* Se você quer manter o preenchimento total, deixe 'cover', mas entenda que ele sempre dará zoom */
     object-fit: cover;
     position: absolute;
@@ -87,6 +134,7 @@ video {
     z-index: -1;
     will-change: transform;
 }
+
 @keyframes bounce {
     0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
     40% {transform: translateY(-20px);}
@@ -238,25 +286,6 @@ video {
 
 .mood-item:hover .legenda {
     bottom: 0; /* Sobe a legenda ao passar o mouse */
-}
-
-#btn-play {
-    position: absolute;
-    z-index: 10;
-    padding: 20px 40px;
-    background: rgba(255, 255, 255, 0.2);
-    border: 2px solid white;
-    color: white;
-    font-size: 1.5rem;
-    border-radius: 50px;
-    cursor: pointer;
-    backdrop-filter: blur(5px);
-    transition: 0.3s;
-}
-
-#btn-play:hover {
-    background: rgba(255, 255, 255, 0.4);
-    transform: scale(1.05);
 }
 
 .footer-section {
@@ -421,28 +450,6 @@ video {
     font-weight: 300;
 }
 
-#btn-play {
-    position: absolute;
-    z-index: 10;
-    padding: 15px 30px;
-    background: transparent; /* Fundo transparente */
-    border: 2px solid #6ab5d5; /* Borda azul */
-    color: #6ab5d5; /* Texto e ícone azul */
-    font-size: 1.5rem;
-    border-radius: 50px;
-    cursor: pointer;
-    backdrop-filter: blur(5px);
-    transition: 0.4s;
-    display: flex;
-    align-items: center;
-}
-
-#btn-play:hover {
-    background: #6ab5d5; /* Fundo azul ao passar o mouse */
-    color: white; /* Texto branco ao passar o mouse */
-    transform: scale(1.1);
-}
-
 .scroll-indicator {
     position: absolute;
     bottom: 30px;
@@ -488,13 +495,26 @@ video {
     scroll-snap-align: none; /* ESSENCIAL: Permite rolar o texto normalmente */
 }
 
-/* O corpo do site */
-body {
-    scroll-snap-type: y mandatory;
-    overflow-y: scroll;
-}
+
 .texto-container {
     max-width: 600px; /* Largura ideal para leitura */
     margin: 0 auto;   /* Centraliza horizontalmente */
     line-height: 1.6; /* Espaçamento entre linhas para melhorar a legibilidade */
+}
+/* Use esta classe na div da página que tem texto longo */
+.pagina-texto-longo {
+    height: auto !important; /* Libera a altura */
+    min-height: 100vh;
+    scroll-snap-align: none !important; /* Permite rolar o texto livremente */
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.texto-container {
+    max-width: 600px; /* Limita a largura para a leitura ficar confortável */
+    margin: 0 auto;
+    line-height: 1.6;
 }
